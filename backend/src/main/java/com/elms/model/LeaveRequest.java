@@ -1,0 +1,7 @@
+package com.elms.model;
+import jakarta.persistence.*;import java.time.LocalDate;import java.time.LocalDateTime;
+@Entity @Table(name="leave_requests")
+public class LeaveRequest {
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; private String employeeName; private String email; private String leaveType; private LocalDate startDate; private LocalDate endDate; @Column(length=2000) private String reason; private String status="PENDING"; private LocalDateTime createdAt=LocalDateTime.now(); private String managerComment=""; private String teamName;
+ public LeaveRequest(){} public Long getId(){return id;} public String getEmployeeName(){return employeeName;} public void setEmployeeName(String v){employeeName=v;} public String getEmail(){return email;} public void setEmail(String v){email=v;} public String getLeaveType(){return leaveType;} public void setLeaveType(String v){leaveType=v;} public LocalDate getStartDate(){return startDate;} public void setStartDate(LocalDate v){startDate=v;} public LocalDate getEndDate(){return endDate;} public void setEndDate(LocalDate v){endDate=v;} public String getReason(){return reason;} public void setReason(String v){reason=v;} public String getStatus(){return status;} public void setStatus(String v){status=v;} public LocalDateTime getCreatedAt(){return createdAt;} public String getManagerComment(){return managerComment;} public void setManagerComment(String v){managerComment=v;} public String getTeamName(){return teamName;} public void setTeamName(String v){teamName=v;}
+}
